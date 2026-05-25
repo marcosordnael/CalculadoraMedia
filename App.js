@@ -18,6 +18,14 @@ export default function App() {
     const resultado = (n1 + n2 + n3) / 3;
     setMedia(resultado.toFixed(2));
   }
+  function reiniciar() {
+    setNome('');
+    setEmail('');
+    setNota1('');
+    setNota2('');
+    setNota3('');
+    setMedia(null);
+  }
 
   return (
     <View style={styles.container}>
@@ -34,8 +42,10 @@ export default function App() {
         style={styles.input}
         placeholder="Email"
         keyboardType="email-address"
+        autoCapitalize="none"
+        autoCorrect={false}
         value={email}
-        onChangeText={setEmail}
+        onChangeText={(texto) => setEmail(texto.toLowerCase())}
       />
 
       <View style={styles.notesContainer}>
@@ -69,19 +79,30 @@ export default function App() {
           <Text style={styles.buttonText}>CALCULAR MÉDIA</Text>
         </TouchableOpacity>
 
-        <TouchableOpacity style={styles.resetButton}>
+        <TouchableOpacity style={styles.resetButton} onPress={reiniciar}>
           <Text style={styles.buttonText}>REINICIAR</Text>
         </TouchableOpacity>
       </View>
 
-      {media !== null && (
-        <View style={styles.resultContainer}>
-          <Text style={styles.resultText}>Aluno: {nome}</Text>
-          <Text style={styles.resultText}>Email: {email}</Text>
-          <Text style={styles.resultText}>Notas: {nota1}, {nota2}, {nota3}</Text>
-          <Text style={styles.resultText}>Média: {media}</Text>
-        </View>
-      )}
+      <View style={styles.resultContainer}>
+        <Text style={styles.resultTitle}>Resultado:</Text>
+
+        <Text style={styles.resultText}>
+          {media !== null ? `Aluno: ${nome}` : ''}
+        </Text>
+
+        <Text style={styles.resultText}>
+          {media !== null ? `Email: ${email}` : ''}
+        </Text>
+
+        <Text style={styles.resultText}>
+          {media !== null ? `Notas: ${nota1}, ${nota2}, ${nota3}` : ''}
+        </Text>
+
+        <Text style={styles.resultText}>
+          {media !== null ? `Média: ${media}` : ''}
+        </Text>
+      </View>
 
       <StatusBar style="auto" />
     </View>
@@ -152,6 +173,13 @@ const styles = StyleSheet.create({
     padding: 12,
     borderWidth: 1,
     borderColor: '#ccc',
+    height: 150,
+    justifyContent: 'flex-start',
+  },
+  resultTitle: {
+    fontSize: 16,
+    fontWeight: 'bold',
+    marginBottom: 8,
   },
   resultText: {
     fontSize: 16,
