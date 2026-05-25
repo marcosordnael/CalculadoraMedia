@@ -77,6 +77,8 @@ export default function App() {
       {media !== null && (
         <View style={styles.resultContainer}>
           <Text style={styles.resultText}>Aluno: {nome}</Text>
+          <Text style={styles.resultText}>Email: {email}</Text>
+          <Text style={styles.resultText}>Notas: {nota1}, {nota2}, {nota3}</Text>
           <Text style={styles.resultText}>Média: {media}</Text>
         </View>
       )}
